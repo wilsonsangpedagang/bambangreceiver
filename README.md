@@ -91,3 +91,12 @@ This is the place for you to write reflections:
 2. In this tutorial, we used the `lazy_static` external library to define `Vec` and `DashMap` as a "static" variable. In Rust, static variables must have a value that can be computed at compile time, and Rust enforces strict rules about mutability and thread safety. Unlike Java, where we can freely mutate the content of a static variable via a static function, Rust does not allow mutable static variables to be accessed directly because it could lead to data races in concurrent environments. Rust's ownership and borrowing system enforces memory safety at compile time, so it requires explicit synchronisation mechanisms (like `RwLock<>` or `Mutex<>`) to mutate shared data. The `lazy_static` library allows us to initialise complex static variables at runtime (lazily, on first access) while wrapping them in thread-safe types, thus maintaining Rust's safety guarantees.
 
 #### Reflection Subscriber-2
+
+1. **Have you explored things outside of the steps in the tutorial, for example: `src/lib.rs`?**
+   Yes, I briefly looked at `src/lib.rs`. I learned that it is used to define the core module structure and set up shared configurations (like `APP_CONFIG` and the `REQWEST_CLIENT` used for making HTTP requests). It demonstrates how Rocket applications can cleanly separate configuration and shared components from the actual business logic.
+
+2. **Explain how Observer pattern eases you to plug in more subscribers. How about spawning more than one instance of Main app?**
+   The Observer pattern makes adding subscribers very easy because the Publisher (Main app) and Subscriber (Receiver app) are loosely coupled. The Publisher only needs a URL to send data to without knowing the Subscriber's internal logic. However, spawning multiple instances of the Main app is harder because each instance would run its own separate memory. We would need a centralized database (rather than in-memory storage like `lazy_static`) so all Main app instances can share the same list of subscribers and products.
+
+3. **Have you tried to make your own Tests, or enhance documentation on your Postman collection?**
+   Yes, using Postman is extremely useful. It allows me to manually test endpoints (like `/subscribe` or `/receive`) and instantly see if my JSON payloads and routing are working correctly. It is highly beneficial for both tutorial work and Group Projects to ensure API reliability before integrating it with a frontend.
